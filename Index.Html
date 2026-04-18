@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Marketing Digital Pro — Curso Completo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── VARIÁVEIS ─────────────────────────────────────── */
+    :root {
+      --bg-base:       #0A0A0F;
+      --bg-card:       #111118;
+      --bg-elevated:   #17171F;
+      --border:        rgba(255,255,255,0.07);
+      --blue:          #2563EB;
+      --blue-light:    #3B82F6;
+      --blue-glow:     rgba(37,99,235,0.25);
+      --gold:          #F5A623;
+      --gold-light:    #FFD166;
+      --gold-glow:     rgba(245,166,35,0.2);
+      --text-primary:  #F1F1F5;
+      --text-secondary:#9898A8;
+      --text-muted:    #5A5A6E;
+      --locked:        #2A2A35;
+      --locked-text:   #4A4A60;
+      --radius:        14px;
+      --radius-lg:     22px;
+
+      /* safe area para iPhone com notch */
+      --safe-top:    env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left:   env(safe-area-inset-left, 0px);
+      --safe-right:  env(safe-area-inset-right, 0px);
+    }
+
+    /* ─── RESET ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── SCROLLBAR ──────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 99px; }
+
+    /* ─── UTILITÁRIOS ─────────────────────────────────────── */
+    .tag {
+      display: inline-block;
+      font-family: 'Syne', sans-serif;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 99px;
+    }
+    .tag-blue { background: rgba(37,99,235,.15); color: var(--blue-light); border: 1px solid rgba(59,130,246,.25); }
+    .tag-gold { background: rgba(245,166,35,.12); color: var(--gold); border: 1px solid rgba(245,166,35,.25); }
+
+    /* ─── GRAIN TEXTURE OVERLAY ─────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none; opacity: .35;
+    }
+
+    /* ======================================================
+       NAVBAR
+    ====================================================== */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(16px, 5vw, 60px);
+      padding-top: var(--safe-top);
+      height: calc(68px + var(--safe-top));
+      background: rgba(10,10,15,.92);
+      backdrop-filter: blur(20px) saturate(1.5);
+      -webkit-backdrop-filter: blur(20px) saturate(1.5);
+      border-bottom: 1px solid var(--border);
+    }
+    .navbar-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: clamp(16px, 3vw, 20px);
+      letter-spacing: -.02em;
+      background: linear-gradient(90deg, #fff 40%, var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .navbar-logo span { -webkit-text-fill-color: var(--blue-light); }
+    .navbar-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-nav {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px; font-weight: 600;
+      padding: 9px 20px; border-radius: 99px;
+      border: none; cursor: pointer; transition: all .2s;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .btn-nav-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .btn-nav-outline:hover { border-color: var(--blue-light); color: #fff; }
+    .btn-nav-primary { background: var(--blue); color: #fff; }
+    .btn-nav-primary:hover { background: var(--blue-light); transform: translateY(-1px); box-shadow: 0 6px 20px var(--blue-glow); }
+
+    /* ======================================================
+       HERO
+    ====================================================== */
+    #page-home { position: relative; padding-top: calc(68px + var(--safe-top)); }
+
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 68px);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: clamp(40px, 6vw, 80px) clamp(16px, 6vw, 80px) 60px;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+      width: min(900px, 120vw); height: 700px;
+      background: radial-gradient(ellipse at 50% 30%, rgba(37,99,235,.22) 0%, transparent 65%),
+                  radial-gradient(ellipse at 70% 70%, rgba(245,166,35,.1) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at 50% 40%, black 30%, transparent 75%);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 820px; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Syne', sans-serif;
+      font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(245,166,35,.08);
+      border: 1px solid rgba(245,166,35,.2);
+      padding: 7px 18px; border-radius: 99px;
+      margin-bottom: 28px;
+      animation: fadeUp .6s ease both;
+    }
+    .hero-badge::before { content: '★'; font-size: 10px; }
+
+    .hero-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(28px, 6vw, 72px);
+      line-height: 1.05; letter-spacing: -.03em;
+      margin-bottom: 24px;
+      animation: fadeUp .6s .1s ease both;
+    }
+    .hero-title .highlight {
+      background: linear-gradient(135deg, var(--blue-light) 0%, var(--gold) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-subtitle {
+      font-size: clamp(14px, 2vw, 20px);
+      font-weight: 400; color: var(--text-secondary);
+      line-height: 1.65;
+      max-width: 580px; margin: 0 auto 40px;
+      animation: fadeUp .6s .2s ease both;
+    }
+    .hero-cta-group {
+      display: flex; align-items: center; justify-content: center;
+      gap: 16px; flex-wrap: wrap;
+      animation: fadeUp .6s .3s ease both;
+    }
+    .btn-hero-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(14px, 2vw, 16px); font-weight: 700;
+      padding: 16px 36px; border-radius: 99px;
+      background: linear-gradient(135deg, var(--blue) 0%, #1D4ED8 100%);
+      color: #fff; border: none; cursor: pointer;
+      transition: all .25s;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .btn-hero-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px var(--blue-glow), 0 0 0 4px rgba(59,130,246,.15); }
+    .btn-hero-primary:active { transform: translateY(0); }
+    .btn-hero-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 15px; font-weight: 500;
+      color: var(--text-secondary);
+      background: transparent; border: 1px solid var(--border);
+      padding: 15px 30px; border-radius: 99px; cursor: pointer;
+      transition: all .2s;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .btn-hero-secondary:hover { color: #fff; border-color: rgba(255,255,255,.2); }
+
+    .hero-stats {
+      display: flex; align-items: center; justify-content: center;
+      gap: clamp(20px, 5vw, 60px); flex-wrap: wrap;
+      margin-top: 60px; padding-top: 36px;
+      border-top: 1px solid var(--border);
+      animation: fadeUp .6s .4s ease both;
+    }
+    .stat { text-align: center; }
+    .stat-number {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(22px, 4vw, 32px); font-weight: 800;
+      background: linear-gradient(135deg, #fff 40%, var(--blue-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    /* ======================================================
+       BARRA DE PROGRESSO
+    ====================================================== */
+    .progress-section {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 24px clamp(16px, 5vw, 60px);
+    }
+    .progress-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .progress-label { font-size: 13px; font-weight: 600; color: var(--text-secondary); white-space: nowrap; }
+    .progress-bar-wrap {
+      flex: 1; min-width: 120px;
+      height: 8px; background: var(--bg-elevated);
+      border-radius: 99px; overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue) 0%, var(--blue-light) 50%, var(--gold) 100%);
+      border-radius: 99px;
+      width: 0%;
+      transition: width .8s cubic-bezier(.4,0,.2,1);
+      position: relative;
+    }
+    .progress-bar-fill::after {
+      content: '';
+      position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--gold); box-shadow: 0 0 8px var(--gold-glow);
+    }
+    .progress-percent { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--gold); white-space: nowrap; }
+    .progress-modules { font-size: 13px; color: var(--text-muted); white-space: nowrap; }
+
+    /* ======================================================
+       PÁGINA DE MÓDULOS
+    ====================================================== */
+    #page-modules { display: none; padding-top: calc(68px + var(--safe-top)); }
+
+    .modules-header {
+      padding: clamp(30px, 5vw, 60px) clamp(16px, 5vw, 60px) 0;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .modules-header-top {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .modules-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(22px, 4vw, 42px);
+      font-weight: 800; letter-spacing: -.02em;
+    }
+    .modules-grid {
+      max-width: 1200px; margin: 32px auto 0;
+      padding: 0 clamp(16px, 5vw, 60px) 80px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+      gap: 20px;
+    }
+
+    /* ======================================================
+       CARD DE MÓDULO
+    ====================================================== */
+    .module-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .25s, border-color .25s, box-shadow .25s;
+      position: relative;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    @media (hover: hover) {
+      .module-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(37,99,235,.4);
+        box-shadow: 0 12px 40px rgba(37,99,235,.12);
+      }
+    }
+    .module-card:active { transform: scale(.98); }
+
+    .module-number {
+      position: absolute; top: 12px; left: 12px;
+      font-family: 'Syne', sans-serif;
+      font-size: 10px; font-weight: 700; letter-spacing: .1em;
+      color: var(--blue-light);
+      background: rgba(37,99,235,.12);
+      border: 1px solid rgba(59,130,246,.2);
+      padding: 4px 10px; border-radius: 99px;
+      z-index: 2;
+    }
+    .module-thumb {
+      width: 100%; aspect-ratio: 16/9;
+      background: var(--bg-elevated);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .module-thumb::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,.6) 100%);
+    }
+    .play-icon {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: rgba(37,99,235,.85);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; z-index: 1;
+      transition: transform .25s, background .25s;
+      box-shadow: 0 4px 20px rgba(37,99,235,.5);
+    }
+    @media (hover: hover) {
+      .module-card:hover .play-icon { transform: scale(1.12); background: var(--blue-light); }
+    }
+
+    .module-info { padding: clamp(14px, 3vw, 22px); }
+    .module-info-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .module-title { font-family: 'Syne', sans-serif; font-size: clamp(14px, 2vw, 17px); font-weight: 700; line-height: 1.3; color: var(--text-primary); }
+    .module-duration { font-size: 12px; color: var(--text-muted); white-space: nowrap; flex-shrink: 0; }
+    .module-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 14px; }
+    .module-desc a { color: var(--blue-light); text-decoration: none; }
+    .module-desc a:hover { text-decoration: underline; }
+    .module-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .module-status-open { font-size: 12px; font-weight: 600; color: #22C55E; display: flex; align-items: center; gap: 5px; }
+    .module-status-open::before { content: '●'; font-size: 8px; }
+    .btn-module {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px; font-weight: 700;
+      padding: 9px 20px; border-radius: 99px;
+      background: var(--blue); color: #fff;
+      border: none; cursor: pointer;
+      transition: all .2s;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .btn-module:hover { background: var(--blue-light); box-shadow: 0 4px 16px var(--blue-glow); }
+
+    .module-card.locked { background: var(--locked); border-color: rgba(255,255,255,.04); cursor: default; pointer-events: none; }
+    .module-card.locked .module-thumb { opacity: .35; filter: grayscale(1); }
+    .module-card.locked .module-title { color: var(--locked-text); }
+    .lock-badge { position: absolute; top: 12px; right: 12px; z-index: 2; width: 30px; height: 30px; border-radius: 50%; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; font-size: 14px; }
+    .btn-module-locked { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; padding: 9px 20px; border-radius: 99px; background: var(--locked); color: var(--locked-text); border: 1px solid rgba(255,255,255,.06); cursor: not-allowed; }
+
+    /* ======================================================
+       MODAL DE VÍDEO — CORRIGIDO PARA MOBILE/TABLET
+    ====================================================== */
+    .video-modal-backdrop {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,.95);
+      display: flex; align-items: center; justify-content: center;
+      padding: 0; /* sem padding no mobile — fullscreen */
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s;
+      /* CRÍTICO: não bloquear eventos de toque na área do vídeo */
+      touch-action: none;
+    }
+    .video-modal-backdrop.open { opacity: 1; pointer-events: all; }
+
+    .video-modal {
+      width: 100%;
+      max-width: 960px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      /* Sem overflow:hidden — evita cortar controles nativos do vídeo */
+      overflow: visible;
+      transform: scale(.96) translateY(20px);
+      transition: transform .3s;
+      position: relative;
+    }
+    .video-modal-backdrop.open .video-modal { transform: scale(1) translateY(0); }
+
+    .video-modal-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 16px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+    .video-modal-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(13px, 2vw, 16px); font-weight: 700;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      max-width: calc(100% - 50px);
+    }
+    .btn-close-modal {
+      flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      color: var(--text-secondary); font-size: 16px; line-height: 1;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: all .2s;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      /* Alvo de toque grande o suficiente */
+      min-width: 44px; min-height: 44px;
+    }
+    .btn-close-modal:hover { color: #fff; background: rgba(255,255,255,.1); }
+
+    /* Player — wrapper com aspect ratio para não cortar controles */
+    .video-modal-player {
+      width: 100%;
+      background: #000;
+      position: relative;
+      /* aspect-ratio nativo causa problemas em alguns browsers mobile */
+      padding-bottom: 56.25%; /* 16:9 */
+      height: 0;
+      overflow: hidden;
+    }
+    .video-modal-player iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: none; display: block;
+      /* CRÍTICO: permite eventos de toque dentro do iframe */
+      pointer-events: auto;
+      touch-action: auto;
+    }
+
+    .video-modal-footer {
+      padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    }
+    .video-modal-desc { font-size: 13px; color: var(--text-secondary); flex: 1; min-width: 0; }
+    .video-modal-nav { display: flex; gap: 8px; flex-shrink: 0; }
+    .btn-modal-nav {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px; font-weight: 600;
+      padding: 10px 16px; border-radius: 99px;
+      cursor: pointer; transition: all .2s;
+      border: 1px solid var(--border);
+      color: var(--text-secondary); background: transparent;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      min-height: 44px;
+    }
+    .btn-modal-nav:hover { color: #fff; border-color: var(--blue-light); }
+    .btn-modal-nav.primary { background: var(--blue); color: #fff; border-color: transparent; }
+    .btn-modal-nav.primary:hover { background: var(--blue-light); }
+
+    /* ======================================================
+       ANIMAÇÕES
+    ====================================================== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .module-card:nth-child(1)  { animation: fadeUp .4s  .05s ease both; }
+    .module-card:nth-child(2)  { animation: fadeUp .4s  .10s ease both; }
+    .module-card:nth-child(3)  { animation: fadeUp .4s  .15s ease both; }
+    .module-card:nth-child(4)  { animation: fadeUp .4s  .20s ease both; }
+    .module-card:nth-child(5)  { animation: fadeUp .4s  .25s ease both; }
+    .module-card:nth-child(6)  { animation: fadeUp .4s  .30s ease both; }
+    .module-card:nth-child(7)  { animation: fadeUp .4s  .35s ease both; }
+    .module-card:nth-child(8)  { animation: fadeUp .4s  .40s ease both; }
+    .module-card:nth-child(9)  { animation: fadeUp .4s  .45s ease both; }
+    .module-card:nth-child(10) { animation: fadeUp .4s  .50s ease both; }
+    .module-card:nth-child(11) { animation: fadeUp .4s  .55s ease both; }
+
+    /* ======================================================
+       RODAPÉ
+    ====================================================== */
+    .footer {
+      text-align: center;
+      padding: 28px 20px calc(20px + var(--safe-bottom));
+      border-top: 1px solid var(--border);
+      font-size: 13px; color: var(--text-muted);
+    }
+    .footer a { color: var(--blue-light); text-decoration: none; }
+
+    /* ======================================================
+       RESPONSIVO — MOBILE (até 480px)
+    ====================================================== */
+    @media (max-width: 480px) {
+      /* Navbar */
+      .btn-nav-outline { display: none; }
+      .btn-nav { padding: 8px 14px; font-size: 13px; }
+
+      /* Hero */
+      .hero { min-height: auto; }
+      .hero-cta-group { flex-direction: column; width: 100%; }
+      .btn-hero-primary, .btn-hero-secondary { width: 100%; justify-content: center; }
+
+      /* Progress */
+      .progress-inner { flex-wrap: wrap; }
+      .progress-label { width: 100%; }
+      .progress-bar-wrap { min-width: 0; }
+      .progress-modules { display: none; }
+
+      /* Módulos grid — 1 coluna */
+      .modules-grid { grid-template-columns: 1fr; gap: 14px; }
+
+      /* Modal fullscreen no celular */
+      .video-modal-backdrop {
+        align-items: flex-end; /* encaixa na base da tela */
+        background: #000; /* fundo preto total */
+      }
+      .video-modal {
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        border-left: none; border-right: none; border-bottom: none;
+        max-height: 95vh;
+        display: flex; flex-direction: column;
+      }
+      .video-modal-header { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+      .video-modal-footer {
+        border-radius: 0;
+        padding-bottom: calc(14px + var(--safe-bottom));
+        flex-direction: column; align-items: flex-start;
+      }
+      .video-modal-nav { width: 100%; justify-content: flex-end; }
+      .btn-modal-nav { flex: 1; justify-content: center; text-align: center; }
+    }
+
+    /* ======================================================
+       RESPONSIVO — TABLET (481px até 1024px)
+    ====================================================== */
+    @media (min-width: 481px) and (max-width: 1024px) {
+      .modules-grid { grid-template-columns: repeat(2, 1fr); }
+
+      /* Modal ocupa mais espaço na tela */
+      .video-modal-backdrop { padding: 16px; }
+      .video-modal { border-radius: var(--radius-lg); }
+      .video-modal-header { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+      .video-modal-footer { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+    }
+
+    /* ======================================================
+       RESPONSIVO — DESKTOP PEQUENO (1025px até 1399px)
+    ====================================================== */
+    @media (min-width: 1025px) and (max-width: 1399px) {
+      .modules-grid { grid-template-columns: repeat(3, 1fr); }
+      .video-modal-backdrop { padding: 40px; }
+      .video-modal { border-radius: var(--radius-lg); }
+    }
+
+    /* ======================================================
+       RESPONSIVO — DESKTOP GRANDE (1400px+)
+    ====================================================== */
+    @media (min-width: 1400px) {
+      .modules-grid { grid-template-columns: repeat(3, 1fr); }
+      .video-modal-backdrop { padding: 60px; }
+      .video-modal { border-radius: var(--radius-lg); }
+    }
+
+    /* ======================================================
+       ORIENTAÇÃO LANDSCAPE NO MOBILE
+    ====================================================== */
+    @media (max-width: 900px) and (orientation: landscape) {
+      .hero { min-height: auto; padding-top: 40px; }
+      .hero-stats { margin-top: 30px; }
+
+      /* Modal ocupa tela inteira em landscape */
+      .video-modal-backdrop { padding: 0; align-items: center; background: #000; }
+      .video-modal { max-width: 100%; border-radius: 0; border: none; }
+      .video-modal-header { display: none; } /* esconde header em landscape fullscreen */
+      .video-modal-footer { display: none; } /* esconde footer em landscape fullscreen */
+      .video-modal-player { padding-bottom: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+
+      /* Botão de fechar flutuante em landscape */
+      .btn-close-floating {
+        display: flex !important;
+      }
+    }
+
+    /* Botão flutuante de fechar para landscape */
+    .btn-close-floating {
+      display: none;
+      position: fixed;
+      top: calc(12px + var(--safe-top));
+      right: calc(12px + var(--safe-right));
+      z-index: 999;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(0,0,0,.7);
+      border: 1px solid rgba(255,255,255,.2);
+      color: #fff; font-size: 18px;
+      cursor: pointer; align-items: center; justify-content: center;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    /* Previne scroll do body quando modal está aberto */
+    body.modal-open { overflow: hidden; position: fixed; width: 100%; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-logo">Marketing<span>Pro</span></div>
+    <div class="navbar-actions">
+      <button class="btn-nav btn-nav-outline" onclick="showPage('home')">Início</button>
+      <button class="btn-nav btn-nav-primary" onclick="showPage('modules')">Meus Módulos</button>
+    </div>
+  </nav>
+
+  <!-- ============================================================ -->
+  <!-- PÁGINA HOME                                                   -->
+  <!-- ============================================================ -->
+  <div id="page-home">
+    <section class="hero">
+      <div class="hero-grid"></div>
+      <div class="hero-content">
+        <div class="hero-badge">Turma 2026 — Vagas Limitadas</div>
+        <h1 class="hero-title">
+          Domine o Marketing Digital<br />
+          <span class="highlight">do Zero ao Avançado</span>
+        </h1>
+        <p class="hero-subtitle">
+          Aprenda as estratégias mais poderosas de redes sociais
+          e vendas online. Método prático, resultados reais
+        </p>
+        <div class="hero-cta-group">
+          <button class="btn-hero-primary" onclick="showPage('modules')">
+            <span>▶</span> Acessar Curso
+          </button>
+          <button class="btn-hero-secondary" onclick="showPage('modules')">
+            Ver módulos →
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-number">11</div>
+            <div class="stat-label">Módulos Carregados</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">+1h 27min</div>
+            <div class="stat-label">De Conteúdo</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">4.9★</div>
+            <div class="stat-label">Avaliação Média</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">+ de 3.2k</div>
+            <div class="stat-label">Alunos Satisfeitos</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="progress-section">
+      <div class="progress-inner">
+        <span class="progress-label">Módulos Carregados</span>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-percent">100%</span>
+        <span class="progress-modules">11 de 11 módulos concluídos</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PÁGINA DE MÓDULOS                                            -->
+  <!-- ============================================================ -->
+  <div id="page-modules">
+    <div class="modules-header">
+      <div class="modules-header-top">
+        <div>
+          <span class="tag tag-blue" style="margin-bottom:10px;display:inline-block;">Conteúdo do Curso</span>
+          <h2 class="modules-title">Todos os Módulos</h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:6px;">
+          <span class="tag tag-gold">11 / 11 Desbloqueados</span>
+        </div>
+      </div>
+      <div class="progress-section" style="margin-top:16px;border-radius:var(--radius);border:1px solid var(--border);">
+        <div class="progress-inner">
+          <span class="progress-label">Módulos Carregados</span>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill"></div>
+          </div>
+          <span class="progress-percent">100%</span>
+          <span class="progress-modules">11 de 11 módulos concluídos</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="modules-grid" id="modulesGrid">
+
+      <!-- MÓDULO 1 -->
+      <div class="module-card" onclick="openVideo(1)">
+        <span class="module-number">MÓDULO 01</span>
+        <div class="module-thumb"><div class="play-icon">▶</div></div>
+        <div class="module-info">
+          <div class="module-info-top">
+            <div class="module-title">A ESTRATÉGIA PTC</div>
+            <span class="module-duration">⏱ 05min</span>
+          </div>
+          <div class="module-desc">
+            Materiais de divulgação: <a href="https://drive.google.com/drive/folders/1G3hZl7DdMv-fSo09zbjLzYLsgH9EImNS" target="_blank">Acessar materiais</a><br>
+            Comunidade dos afiliados: <a href="https://t.me/afiliadosp24" target="_blank">Entrar no Telegram</a><br>
+            Se afilie ao P24 3.0: <a href="https://app.cakto.com.br/affiliate/invite/b0bb20e6-0f23-4484-97a5-85052891cb9e" target="_blank">Afiliar no produto</a>
+          </div>
+          <div class="module-footer">
+            <span class="module-status-open">Disponível</span>
+            <button class="btn-module">Assistir →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MÓDULO 2 -->
+      <div class="module-card" onclick="openVideo(2)">
+        <span class="module-number">MÓDULO 02</span>
+        <div class="module-thumb"><div class="play-icon">▶</div></div>
+        <div class="module-info">
+          <div class="module-info-top">
+            <div class="module-title">PRODUTOS PARA SE AFILIAR</div>
+            <span class="module-duration">⏱ 07min</span>
+          </div>
+          <div class="module-desc">
+            Materiais de divulgação: <a href="https://drive.google.com/drive/folders/1G3hZl7DdMv-fSo09zbjLzYLsgH9EImNS" target="_blank">Acessar materiais</a><br>
+            Comunidade dos afiliados: <a href="https://t.me/afiliadosp24" target="_blank">Entrar no Telegram</a><br>
+            Se afilie ao P24 3.0: <a href="https://app.cakto.com.br/affiliate/invite/b0bb20e6-0f23-4484-97a5-85052891cb9e" target="_blank">Afiliar no produto</a>
+          </div>
+          <div class="module-footer">
+            <span class="module-status-open">Disponível</span>
+            <button class="btn-module">Assistir →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MÓDULO 3 -->
+      <div class="module-card" onclick="openVideo(3)">
+        <span class="module-number">MÓDULO 03</span>
+        <div class="module-thumb"><div class="play-icon">▶</div></div>
+        <div class="module-info">
+          <div class="module-info-top">
+            <div class="module-title">FONTE DE TRÁFEGO</div>
+            <span class="module-duration">⏱ 08min</span>
+          </div>
+          <div class="module-desc">
+            Materiais de divulgação: <a href="https://drive.google.com/drive/folders/1G3hZl7DdMv-fSo09zbjLzYLsgH9EImNS" target="_blank">Acessar materiais</a><br>
+            Comunidade dos afiliados: <a href="https://t.me/afiliadosp24" target="_blank">Entrar no Telegram</a><br>
+            Se afilie ao P24 3.0: <a href="https://app.cakto.com.br/affiliate/invite/b0bb20e6-0f23-4484-97a5-85052891cb9e" target="_blank">Afiliar no produto</a>
+          </div>
+          <div class="module-footer">
+            <span class="module-status-open">Disponível</span>
+            <button class="btn-module">Assistir →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MÓDULO 4 -->
+      <div class="module-card" onclick="openVideo(4)">
+        <span class="module-number">MÓDULO 04</span>
+        <div class="module-thumb"><div class="play-icon">▶</div></div>
+        <div class="module-info">
+          <div class="module-info-top">
+            <div class="module-title">A MELHOR ZONA DE CONVERSÃO</div>
+            <span class="module-duration">⏱ 05min</span>
+          </div>
+          <div class="module-desc">
+            Materiais de divulgação: <a href="https://drive.google.com/drive/folders/1G3hZl7DdMv-fSo09zbjLzYLsgH9EImNS" target="_blank">Acessar materiais</a><br>
+            Comunidade dos afiliados: <a href="https://t.me/afiliadosp24" target="_blank">Entrar no Telegram</a><br>
+            Se afilie ao P24 3.0: <a href="https://app.cakto.com.br/affiliate/invite/b0bb20e6-0f23-4484-97a5-85052891cb9e" target="_blank">Afiliar no produto</a>
+          </div>
+          <div class="module-footer">
+            <span class="module-status-open">Disponível</span>
+            <button class="btn-module">Assistir →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MÓDULO 5 -->
+      <div class="module-card" onclick="openVideo(5)">
+        <span class="module-number">MÓDULO 05</span>
+        <div class="module-thumb"><div class="play-icon">▶</div></div>
+        <div class="module-info">
+          <div class="module-info-top">
+            <div class="module-title">RAPPORT</div>
+            <span class="module-duration">⏱ 03min</span>
+          </div>
+          <div class="module-desc">
+            Materiais de divulgação: <a href="https://drive.google.com/drive/folders/1G3hZl7DdMv-fSo09zbjLzYLsgH9EImNS" target="_blank">Acessar materiais</a><br>
+            Comunidade dos afiliados: <a href="https://t.me/afiliadosp24" target="_blank">Entrar no Telegram</a><br>
+            Se afilie ao P24 3.0: <a href="https://app.cakto.com.br/affiliate/invite/b0bb20e6-0f23-4484-97a5-85052891cb9e" target="_blank">Afiliar no produto</a>
+          </div>
+          <div class="module-footer">
+            <span class="module-status-open">Disponível</span>
+            <button class="btn-module">Assistir →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MÓDULO 6 -->
+      <div class="module-card" onclick="openVideo(6)">
+        <span class="module-number">MÓDULO 06</span>
+        <div class="module-thumb"><div class="play-icon">▶</div></div>
+        <div class="module-info">
+          <div class="module-info-top">
+            <div class="module-title">GATILHOS MENTAIS</div>
+            <span class="module-duration">⏱ 04min</span>
+          </div>
+          <div class="module-desc">
+            Materiais de divulgação: <a href="https://drive.google.com/drive/folders/1G3hZl7DdMv-fSo09zbjLzYLsgH9EImNS" target="_blank">Acessar materiais</a><br>
+            Comunidade dos afiliados: <a href="https://t.me/afiliadosp24" target="_blank">Entrar no Telegram</a><br>
+            Se afilie ao P24 3.0: <a href="https://app.cakto.com.br/affiliate/invite/b0bb20e6-0f23-4484-97a5-85052891cb9e" target="_blank">Afiliar no produto</a>
+          </div>
+          <div class="module-footer">
+            <span class="module-status-open">Disponível</span>
+            <button class="btn-module">Assistir →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MÓDULO 7 -->
+      <div class="module-card" onclick="openVideo(7)">
+        <span class="module-number">MÓDULO 07</span>
+        <div class="module-thumb"><div class="play-icon">▶</div></div>
+        <div class="module-info">
+          <div class="module-info-top">
+            <div class="module-title">QUEBRAS DE OBJEÇÃO</div>
+            <span class="module-duration">⏱ 03min</span>
+          </div>
+          <div class="module-desc">
+            Materiais de divulgação: <a href="https://drive.google.com/drive/folders/1G3hZl7DdMv-fSo09zbjLzYLsgH9EImNS" target="_blank">Acessar materiais</a><br>
+            Comunidade dos afiliados: <a href="https://t.me/afiliadosp24" target="_blank">Entrar no Telegram</a><br>
+            Se afilie ao P24 3.0: <a href="https://app.cakto.com.br/affiliate/invite/b0bb20e6-0f23-4484-97a5-85052891cb9e" target="_blank">Afiliar no produto</a>
+          </div>
+          <div class="module-footer">
+            <span class="module-status-open">Disponível</span>
+            <button class="btn-module">Assistir →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MÓDULO 8 -->
+      <div class="module-card" onclick="openVideo(8)">
+        <span class="module-number">MÓDULO 08</span>
+        <div class="module-thumb"><div class="play-icon">▶</div></div>
+        <div class="module-info">
+          <div class="module-info-top">
+            <div class="module-title">AUTOMATIZANDO O PROCESSO</div>
+            <span class="module-duration">⏱ 06min</span>
+          </div>
+          <div class="module-desc">
+            Materiais de divulgação: <a href="https://drive.google.com/drive/folders/1G3hZl7DdMv-fSo09zbjLzYLsgH9EImNS" target="_blank">Acessar materiais</a><br>
+            Comunidade dos afiliados: <a href="https://t.me/afiliadosp24" target="_blank">Entrar no Telegram</a><br>
+            Se afilie ao P24 3.0: <a href="https://app.cakto.com.br/affiliate/invite/b0bb20e6-0f23-4484-97a5-85052891cb9e" target="_blank">Afiliar no produto</a>
+          </div>
+          <div class="module-footer">
+            <span class="module-status-open">Disponível</span>
+            <button class="btn-module">Assistir →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MÓDULO 9 -->
+      <div class="module-card" onclick="openVideo(9)">
+        <span class="module-number">MÓDULO 09</span>
+        <div class="module-thumb"><div class="play-icon">▶</div></div>
+        <div class="module-info">
+          <div class="module-info-top">
+            <div class="module-title">ESTRATÉGIA DE VENDA</div>
+            <span class="module-duration">⏱ 10min</span>
+          </div>
+          <div class="module-desc">
+            Materiais de divulgação: <a href="https://drive.google.com/drive/folders/1G3hZl7DdMv-fSo09zbjLzYLsgH9EImNS" target="_blank">Acessar materiais</a><br>
+            Comunidade dos afiliados: <a href="https://t.me/afiliadosp24" target="_blank">Entrar no Telegram</a><br>
+            Se afilie ao P24 3.0: <a href="https://app.cakto.com.br/affiliate/invite/b0bb20e6-0f23-4484-97a5-85052891cb9e" target="_blank">Afiliar no produto</a>
+          </div>
+          <div class="module-footer">
+            <span class="module-status-open">Disponível</span>
+            <button class="btn-module">Assistir →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MÓDULO 10 -->
+      <div class="module-card" onclick="openVideo(10)">
+        <span class="module-number">MÓDULO 10</span>
+        <div class="module-thumb"><div class="play-icon">▶</div></div>
+        <div class="module-info">
+          <div class="module-info-top">
+            <div class="module-title">VENDENDO AO VIVO</div>
+            <span class="module-duration">⏱ 04min</span>
+          </div>
+          <div class="module-desc">
+            Materiais de divulgação: <a href="https://drive.google.com/drive/folders/1G3hZl7DdMv-fSo09zbjLzYLsgH9EImNS" target="_blank">Acessar materiais</a><br>
+            Comunidade dos afiliados: <a href="https://t.me/afiliadosp24" target="_blank">Entrar no Telegram</a><br>
+            Se afilie ao P24 3.0: <a href="https://app.cakto.com.br/affiliate/invite/b0bb20e6-0f23-4484-97a5-85052891cb9e" target="_blank">Afiliar no produto</a>
+          </div>
+          <div class="module-footer">
+            <span class="module-status-open">Disponível</span>
+            <button class="btn-module">Assistir →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MÓDULO 11 -->
+      <div class="module-card" onclick="openVideo(11)">
+        <span class="module-number">MÓDULO 11</span>
+        <div class="module-thumb"><div class="play-icon">▶</div></div>
+        <div class="module-info">
+          <div class="module-info-top">
+            <div class="module-title">R$350 POR DIA VENDENDO P24</div>
+            <span class="module-duration">⏱ 30min</span>
+          </div>
+          <div class="module-desc">
+            Materiais de divulgação: <a href="https://drive.google.com/drive/folders/1G3hZl7DdMv-fSo09zbjLzYLsgH9EImNS" target="_blank">Acessar materiais</a><br>
+            Comunidade dos afiliados: <a href="https://t.me/afiliadosp24" target="_blank">Entrar no Telegram</a><br>
+            Se afilie ao P24 3.0: <a href="https://app.cakto.com.br/affiliate/invite/b0bb20e6-0f23-4484-97a5-85052891cb9e" target="_blank">Afiliar no produto</a>
+          </div>
+          <div class="module-footer">
+            <span class="module-status-open">Disponível</span>
+            <button class="btn-module">Assistir →</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /modules-grid -->
+
+    <footer class="footer">
+      © 2026 MarketingPro — Todos os direitos reservados.
+    </footer>
+  </div><!-- /page-modules -->
+
+  <!-- ============================================================ -->
+  <!-- MODAL DE VÍDEO — ESTRUTURA CORRIGIDA                        -->
+  <!-- ============================================================ -->
+  <div class="video-modal-backdrop" id="videoModal">
+    <!-- Botão flutuante para fechar em landscape -->
+    <button class="btn-close-floating" id="btnCloseFloat" onclick="closeVideo()">✕</button>
+
+    <div class="video-modal" id="videoModalBox">
+      <div class="video-modal-header">
+        <div class="video-modal-title" id="modalTitle">Carregando...</div>
+        <button class="btn-close-modal" onclick="closeVideo()">✕</button>
+      </div>
+
+      <div class="video-modal-player">
+        <!--
+          allow="autoplay" — necessário para reprodução automática
+          playsinline — CRÍTICO para iOS: evita que o vídeo abra em fullscreen nativo forçado
+          allowfullscreen — permite fullscreen pelo botão do player
+        -->
+        <iframe
+          id="videoIframe"
+          src=""
+          allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+          allowfullscreen
+          webkitallowfullscreen
+          mozallowfullscreen
+          loading="lazy"
+        ></iframe>
+      </div>
+
+      <div class="video-modal-footer">
+        <p class="video-modal-desc" id="modalDesc">Use os botões para navegar entre os módulos.</p>
+        <div class="video-modal-nav">
+          <button class="btn-modal-nav" id="btnPrev" onclick="navigateVideo(-1)">← Anterior</button>
+          <button class="btn-modal-nav primary" id="btnNext" onclick="navigateVideo(1)">Próximo →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ─── DADOS DOS MÓDULOS ─── */
+    const MODULES = [
+      { id: 1,  title: "Módulo 1 — A ESTRATÉGIA PTC",            videoSrc: "https://drive.google.com/file/d/1VUcYBbrDt3F5ZV-mhoI04Pp5MVrP3TKm/preview", locked: false },
+      { id: 2,  title: "Módulo 2 — PRODUTOS PARA SE AFILIAR",    videoSrc: "https://drive.google.com/file/d/1H4GJo_otA3liMyVvawUOZ84BazQ8sWsr/preview",  locked: false },
+      { id: 3,  title: "Módulo 3 — FONTE DE TRÁFEGO",            videoSrc: "https://drive.google.com/file/d/1kug9ChSTRLUUPcIAzLVdhAnw2Jxa7Bde/preview",  locked: false },
+      { id: 4,  title: "Módulo 4 — A MELHOR ZONA DE CONVERSÃO",  videoSrc: "https://drive.google.com/file/d/1uzwak6oNn3L_iOGObM6EkQ3waurNDJMU/preview",  locked: false },
+      { id: 5,  title: "Módulo 5 — RAPPORT",                     videoSrc: "https://drive.google.com/file/d/1FW0MezJA_sPm-rbxsLgU-NYLeYN-Gvmm/preview",  locked: false },
+      { id: 6,  title: "Módulo 6 — GATILHOS MENTAIS",            videoSrc: "https://drive.google.com/file/d/10wLZkS6T8mnqIO131Zr8SzEXz73PEBHn/preview",  locked: false },
+      { id: 7,  title: "Módulo 7 — QUEBRAS DE OBJEÇÃO",          videoSrc: "https://drive.google.com/file/d/12eV-U7t5ekSfdpL-Z91ra9twyT3JGpvG/preview",  locked: false },
+      { id: 8,  title: "Módulo 8 — AUTOMATIZANDO O PROCESSO",    videoSrc: "https://drive.google.com/file/d/1Y_krF8VQfcoL1e_xzzsNxPvTCzZpbZCV/preview",  locked: false },
+      { id: 9,  title: "Módulo 9 — ESTRATÉGIA DE VENDA",         videoSrc: "https://drive.google.com/file/d/10vHMBV8GkT09X6HiqmIp2kkVkj4nNMly/preview",  locked: false },
+      { id: 10, title: "Módulo 10 — VENDENDO AO VIVO",           videoSrc: "https://drive.google.com/file/d/19mRDN0Yf6Zx5hMnkUkCqdR_cK7igL051/preview",  locked: false },
+      { id: 11, title: "Módulo 11 — R$350 POR DIA VENDENDO P24", videoSrc: "https://drive.google.com/file/d/1v9RXEiMSRgEl_1JP3PBRqT3U301uaem_/preview",  locked: false }
+    ];
+
+    /* ─── NAVEGAÇÃO ENTRE PÁGINAS ─── */
+    function showPage(page) {
+      const home    = document.getElementById('page-home');
+      const modules = document.getElementById('page-modules');
+      if (page === 'home') {
+        home.style.display    = 'block';
+        modules.style.display = 'none';
+      } else {
+        home.style.display    = 'none';
+        modules.style.display = 'block';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ─── MODAL DE VÍDEO ─── */
+    let currentModuleIndex = 0;
+    const isMobile = () => window.innerWidth <= 480;
+    const isLandscape = () => window.innerWidth > window.innerHeight && window.innerWidth <= 900;
+
+    function openVideo(moduleId) {
+      const idx = MODULES.findIndex(m => m.id === moduleId);
+      if (idx === -1 || MODULES[idx].locked) return;
+      currentModuleIndex = idx;
+      loadModal(idx);
+
+      const modal = document.getElementById('videoModal');
+      modal.classList.add('open');
+
+      // Usa classe em vez de style.overflow para mobile iOS
+      document.body.classList.add('modal-open');
+    }
+
+    function loadModal(idx) {
+      const mod = MODULES[idx];
+      document.getElementById('modalTitle').textContent = mod.title;
+      document.getElementById('modalDesc').textContent  = 'Use os botões para navegar entre os módulos.';
+
+      // Pequeno delay para garantir que o iframe carregue corretamente
+      const iframe = document.getElementById('videoIframe');
+      iframe.src = '';
+      requestAnimationFrame(() => {
+        setTimeout(() => { iframe.src = mod.videoSrc; }, 80);
+      });
+
+      // Navegação
+      const prevIdx = findPrev(idx);
+      const nextIdx = findNext(idx);
+      document.getElementById('btnPrev').style.display = prevIdx !== -1 ? 'inline-flex' : 'none';
+      document.getElementById('btnNext').style.display = nextIdx !== -1 ? 'inline-flex' : 'none';
+    }
+
+    function findPrev(from) {
+      for (let i = from - 1; i >= 0; i--) { if (!MODULES[i].locked) return i; }
+      return -1;
+    }
+    function findNext(from) {
+      for (let i = from + 1; i < MODULES.length; i++) { if (!MODULES[i].locked) return i; }
+      return -1;
+    }
+
+    function navigateVideo(direction) {
+      const newIdx = direction === 1 ? findNext(currentModuleIndex) : findPrev(currentModuleIndex);
+      if (newIdx === -1) return;
+      currentModuleIndex = newIdx;
+      document.getElementById('videoIframe').src = '';
+      setTimeout(() => loadModal(newIdx), 120);
+    }
+
+    function closeVideo() {
+      document.getElementById('videoModal').classList.remove('open');
+      // Para o vídeo ao fechar (importante para mobile)
+      setTimeout(() => { document.getElementById('videoIframe').src = ''; }, 300);
+      document.body.classList.remove('modal-open');
+    }
+
+    /* ─── FECHAR AO CLICAR FORA DO MODAL ─── */
+    document.getElementById('videoModal').addEventListener('click', function(e) {
+      // Só fecha se clicou no backdrop (não dentro do modal)
+      if (e.target === this) closeVideo();
+    });
+
+    /* ─── FECHAR COM ESC ─── */
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeVideo(); });
+
+    /* ─── DETECTAR ORIENTAÇÃO E AJUSTAR MODAL ─── */
+    function handleOrientation() {
+      const modal = document.getElementById('videoModal');
+      if (modal.classList.contains('open')) {
+        // Força o iframe a re-renderizar ao girar a tela
+        const iframe = document.getElementById('videoIframe');
+        const src = iframe.src;
+        if (src) {
+          iframe.src = '';
+          setTimeout(() => { iframe.src = src; }, 150);
+        }
+      }
+    }
+    window.addEventListener('orientationchange', handleOrientation);
+    window.addEventListener('resize', handleOrientation);
+
+    /* ─── PROGRESSO ANIMADO ─── */
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.querySelectorAll('.progress-bar-fill').forEach(f => {
+          f.style.width = '100%';
+        });
+      }, 600);
+    });
+  </script>
+
+</body>
+</html>
